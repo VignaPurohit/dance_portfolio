@@ -3,10 +3,13 @@
      fit: "match" shows the whole photo at the same height as the text,
        so the section is only as tall as its text;
      otherwise the photo fills its half and is cropped to fit;
-     anchor: "Top" (or "Bottom", "Left"...) picks which part to keep. */}}
+     anchor: "Top" (or "Bottom", "Left"...) picks which part to keep;
+     images: a list of photos shown side by side instead of one "image" (used with fit "match"). */}}
 <section class="split {{ .class }}">
   <div class="split-image {{ if eq .fit "contain" }}is-contain{{ else if eq .fit "match" }}is-match{{ end }}">
-    {{ with .image }}{{ with $.page.Resources.Get . }}
+    {{ $list := .images | default (slice .image) }}
+    {{ if gt (len $list) 1 }}<div class="split-photos">{{ end }}
+    {{ range $list }}{{ with $.page.Resources.Get . }}
       {{ $img := "" }}
       {{ if in (slice "contain" "match") $.fit }}
         {{ if gt .Width 1400 }}{{ $img = .Resize "1400x webp q80" }}{{ else }}{{ $img = .Process "webp q85" }}{{ end }}
@@ -15,6 +18,7 @@
       {{ end }}
       <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy">
     {{ end }}{{ end }}
+    {{ if gt (len $list) 1 }}</div>{{ end }}
   </div>
   <div class="split-text">
     {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}

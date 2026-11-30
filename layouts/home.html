@@ -24,7 +24,7 @@
   {{ end }}
 
   {{ range .Params.blocks }}
-    {{ partial "split.html" (dict "page" $page "image" .image "fit" .fit "anchor" .anchor "eyebrow" .eyebrow "title" .title "body" (.text | markdownify)) }}
+    {{ partial "split.html" (dict "page" $page "image" .image "images" .images "fit" .fit "anchor" .anchor "eyebrow" .eyebrow "title" .title "body" (.text | markdownify)) }}
   {{ end }}
 </div>
 {{ end }}

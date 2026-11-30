@@ -6,7 +6,7 @@ hero:
   subtitle: "Rütmi, väljenduse ja lõputu õppimise teekond."
 
 intro:
-  image: "images/profile.png"
+  image: "images/profile.jpg"
   eyebrow: "Minust"
   title: "Minu teekond kathakiga"
   link:
@@ -14,7 +14,7 @@ intro:
     url: "/et/reading-corner/stories-close-to-my-heart/the-many-turns-of-my-kathak-journey/"
 
 blocks:
-  - image: "images/work-1.png"
+  - images: ["images/work-1.jpg", "images/work-1b.jpg"]
     fit: "match"
     eyebrow: "Esinemised"
     title: "Laval"

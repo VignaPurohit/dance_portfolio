@@ -7,7 +7,7 @@ hero:
 
 # First section: your intro (the text below the --- line) next to this photo.
 intro:
-  image: "images/profile.png"
+  image: "images/profile.jpg"
   eyebrow: "About Me"
   title: "My Journey with Kathak"
   link:
@@ -16,7 +16,7 @@ intro:
 
 # More alternating photo / text sections. Add, remove or reorder freely.
 blocks:
-  - image: "images/work-1.png"
+  - images: ["images/work-1.jpg", "images/work-1b.jpg"]
     fit: "match"
     eyebrow: "Performances"
     title: "On Stage"
